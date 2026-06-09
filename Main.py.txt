@@ -1,0 +1,28 @@
+rules = [
+    ({"fever", "cough"}, "flu"),
+    ({"flu", "body_pain"}, "viral_infection"),
+    ({"sneezing", "runny_nose"}, "cold"),
+    ({"cold", "headache"}, "mild_illness")
+]
+
+facts = set()
+
+symptoms = input("Enter symptoms separated by commas: ").lower().split(",")
+for s in symptoms:
+    facts.add(s.strip())
+
+print("\nInference Steps:")
+
+changed = True
+while changed:
+    changed = False
+
+    for conditions, conclusion in rules:
+        if conditions.issubset(facts) and conclusion not in facts:
+            facts.add(conclusion)
+            print(f"Rule Applied: IF {conditions} THEN {conclusion}")
+            changed = True
+
+print("\nFinal Facts:")
+for fact in facts:
+    print("-", fact)
